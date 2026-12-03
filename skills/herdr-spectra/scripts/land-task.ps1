@@ -26,10 +26,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $Files = @($Files -split ',' | Where-Object { $_ })
 
-if ($Subject -notmatch '^(feat|fix|docs|refactor|test|chore|ci)!?\([a-z0-9_-]+\): \S') {
-    Write-Error 'Subject must be "<type>(<scope>): <title>" (see .gitmessage).'; exit 1
+if ($Subject -notmatch '^(feat|fix|docs|refactor|test|chore|ci)\([a-z0-9_-]+\)!?: \S') {
+    Write-Error 'Subject must be "<type>(<scope>): <title>", or "<type>(<scope>)!: <title>" for a breaking change (see .gitmessage).'; exit 1
 }
-if ($Subject -match '勾選|round \d|^herd\(|task \d+(\.\d+)*\s*$|^\w+\([^)]*\): (task|tasks) \d') {
+if ($Subject -match '勾選|round \d|^herd\(|task \d+(\.\d+)*\s*$|^\w+\([^)]*\)!?: (task|tasks) \d') {
     Write-Error 'Subject names bookkeeping, not the change; say what the task changed for the reader.'; exit 1
 }
 if (-not $Body.Trim()) { Write-Error 'Body must say why (what + why, not how).'; exit 1 }
