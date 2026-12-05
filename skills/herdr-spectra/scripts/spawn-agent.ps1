@@ -30,7 +30,7 @@ $ErrorActionPreference = 'Stop'
 $herdr = $env:HERDR_BIN_PATH
 if ($env:HERDR_ENV -ne '1' -or -not $herdr) { Write-Error 'Not running inside a herdr pane (HERDR_ENV != 1).'; exit 1 }
 if ($Model -eq 'auto') { Write-Error 'Pass an explicit model; auto is not allowed.'; exit 1 }
-if ($Model -match '^claude-haiku-' -and $Effort -in 'low', 'medium') { Write-Error "$Model never runs below high effort (got $Effort)." ; exit 1 }
+if ($Model -match '(^|-)haiku(-|$)' -and $Effort -in 'low', 'medium') { Write-Error "$Model never runs below high effort (got $Effort)." ; exit 1 }
 
 function Invoke-Herdr { $out = & $herdr @args 2>&1 | Out-String; if ($LASTEXITCODE -ne 0) { throw "herdr $($args -join ' '): $out" }; $out | ConvertFrom-Json }
 
