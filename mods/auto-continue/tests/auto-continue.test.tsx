@@ -211,3 +211,54 @@ test('12. usage-sentinel self-protection deny: not limited', async ($, on) => {
   await call($)
   expect(w.sessions()[ID]?.limited).toBeFalsy()
 })
+
+const TOOL = 'mcp__auto-continue__auto_continue'
+const tool = ($: Engine, action: string) => $.tool.call({ tool: TOOL, action } as never)
+
+test('13. Claude turns it on with the tool: recorded, 繼續 after a limit stop', async ($, on) => {
+  const w = world(on)
+  await start($)
+  const r = await tool($, 'on')
+  expect(r.isError).toBeFalsy()
+  expect(w.sessions()[ID]?.nextAt).toBe(Date.parse(R1) + 60_000)
+  await stop($, 'rate_limit')
+  await pastReset(w, R1)
+  expect(w.continues().length).toBe(1)
+})
+
+test('14. tool off after finishing: a later limit stop gets no 繼續', async ($, on) => {
+  const w = world(on)
+  await start($)
+  await tool($, 'on')
+  await tool($, 'off')
+  expect(w.sessions()[ID]).toBeUndefined()
+  await stop($, 'rate_limit')
+  await pastReset(w, R1)
+  expect(w.continues().length).toBe(0)
+})
+
+test('15. turned on again after resuming: covers the next reset too', async ($, on) => {
+  const w = world(on)
+  await start($)
+  await tool($, 'on')
+  await stop($, 'rate_limit')
+  await pastReset(w, R1)
+  expect(w.continues().length).toBe(1)
+
+  w.limits.resetsAt = R2
+  await tool($, 'on')
+  await stop($, 'rate_limit')
+  await pastReset(w, R2)
+  expect(w.continues().length).toBe(2)
+})
+
+test('16. status reads without changing anything', async ($, on) => {
+  const w = world(on)
+  await start($)
+  const off = await tool($, 'status')
+  expect((off.result as { on: boolean }).on).toBe(false)
+  await tool($, 'on')
+  const r = await tool($, 'status')
+  expect((r.result as { on: boolean }).on).toBe(true)
+  expect(w.sessions()[ID]).toBeDefined()
+})

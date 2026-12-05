@@ -4,6 +4,8 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 import type { Entry } from '../types'
 
 const PANE = 'auto-continue'
+// Claude can't type /auto-continue, so the same on/off is also a tool it can call.
+const TOOL = 'mcp__auto-continue__auto_continue'
 const TITLE = '自動繼續'
 const DELAY = 60_000 // type 繼續 one minute after the reset
 const POLL = 30_000 // other sessions write the shared file; re-read it this often
@@ -142,6 +144,18 @@ export const register: Register = on => {
       description: '記錄此 session，若因用量停止，5 小時用量重置 1 分鐘後輸入一次「繼續」（off 取消）',
       immediate: true,
     })
+    await $.tool.register({
+      name: 'auto_continue',
+      description:
+        'Turn auto-continue on or off for this session, or read its status. On: if this session stops on the 5-hour usage limit, ' +
+        '繼續 is typed once, one minute after the limit resets; the record is then used up, so turn it on again after resuming. ' +
+        'Turn it off when the work is finished.',
+      inputSchema: {
+        type: 'object',
+        properties: { action: { type: 'string', enum: ['on', 'off', 'status'] } },
+        required: ['action'],
+      },
+    })
     await arm($)
     $.clock.every(POLL, () => void sync($))
     const s = await read($, status)
@@ -161,6 +175,20 @@ export const register: Register = on => {
       text:
         `已記錄 session ${s.self}。` +
         (me?.nextAt ? `將於 ${fmt(me.nextAt)} 輸入一次「繼續」。` : '尚無 5 小時重置時間，下次回應後排程。'),
+    }
+  })
+
+  on('tool.run', { tool: TOOL }, async ($, e) => {
+    const action = (e as { action?: unknown }).action
+    if (action === 'on') await enable($)
+    else if (action === 'off') await disable($)
+    else if (action !== 'status') return { deny: 'action must be on, off or status' }
+    const s = await read($, status)
+    const me = s.sessions.find(x => x.sessionId === s.self)
+    return {
+      result: me
+        ? { on: true, nextAt: me.nextAt && new Date(me.nextAt).toISOString(), limited: !!me.limited }
+        : { on: false },
     }
   })
 
