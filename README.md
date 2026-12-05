@@ -63,6 +63,15 @@ claude plugin install herdr-takeover@agent-tools
 
 停用或移除單一功能：`claude plugin disable <名稱>@agent-tools`、`claude plugin uninstall <名稱>@agent-tools`。
 
+### 更新
+
+```
+git -C <agent-tools 資料夾路徑> pull
+claude plugin marketplace update agent-tools
+```
+
+然後在 Claude Code 裡執行 `/reload-plugins`。第二行重讀 `.claude-plugin/marketplace.json`，新增或改名的 plugin 才看得到；新的 plugin 還要再 `claude plugin install <名稱>@agent-tools`。`claude plugin list` 可查看已安裝的版本。
+
 ### 外部
 
 | Skill | Description |
