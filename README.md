@@ -9,6 +9,25 @@
 | [herdr-agent-skills](skills/herdr-agent-skills/SKILL.md) | 透過 herdr 執行 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) 的計畫（`tasks/spec.md`、`tasks/plan.md`、`tasks/todo.md`）。架構沿用 herdr-spectra：每個任務派給新開的 worker 實作，worker 依 `incremental-implementation` 與 `test-driven-development` 工作；完成後先 commit，再由不同廠商的 reviewer 依 `code-review-and-quality` 審查並測試；主控逐項 triage reviewer 的發現，通過才勾選 `todo.md`。遇到 checkpoint 一律停下來交給人審。agent 不得修改 spec 和 plan，由 `scripts/guard-check.ps1` 事後檢查。 |
 | [show-me](skills/show-me/SKILL.md) | 用精簡的視覺化內容協助理解目前主題：依情境呈現偽程式碼、呼叫樹、元件樹、檔案結構、Mermaid 流程圖或 diff；需要呈現較複雜的 UI、版面或概念時，則產生單頁 HTML 視覺稿。 |
 
+### herdr-spectra 工作流程
+
+SKILL.md 只放前置檢查、工作流選擇與共用規則；選定工作流後才讀 `workflows/<name>.md`。
+
+- `implement`：下圖的流程，遇到需要判斷的地方會停下問使用者。
+- `unattended`（長期無人模式）：選完 worker 與 reviewer 後全權交給主控，原本要問使用者的地方改由主控決定（無法安全處理的任務先擱置、繼續其他任務）；主控自己透過 auto-continue 的 `auto_continue` 工具登記，用量到 5 小時上限時在重置後自動繼續，每次恢復後再登記一次，做完就取消，避免完成後還被喊繼續；7 天上限則收尾結束。最後跑 `/spectra-review`、`/spectra-verify`，並附上一張 Q&A 表，逐條說明遇到的問題與決定。
+
+`implement` 流程：
+
+![herdr-spectra implement 工作流](docs/herdr-spectra-flow.svg)
+
+原始檔：[docs/herdr-spectra-flow.html](docs/herdr-spectra-flow.html)（以 diagram-design skill 繪製）。
+
+`unattended` 流程：
+
+![herdr-spectra unattended 工作流](docs/herdr-spectra-unattended.svg)
+
+原始檔：[docs/herdr-spectra-unattended.html](docs/herdr-spectra-unattended.html)。
+
 ## mods
 
 Claude Code mods（以 hooks module 改變 Claude Code 介面或行為的 plugin）。
@@ -16,7 +35,7 @@ Claude Code mods（以 hooks module 改變 Claude Code 介面或行為的 plugin
 | Mod | Description |
 |-----|-------------|
 | [usage-box](mods/usage-box/hooks/register.tsx) | 在輸入框上方顯示 5 小時與本週方案用量、context 用量：圓角進度條、時間進度刻度、重置倒數，70% 轉橘、90% 轉紅；用量到 80%、90% 時以 toast 提醒並預估用完時間。按「收合」改在狀態列顯示一行小字，`/usage-box` 叫回。需 Pro / Max 訂閱。 |
-| [auto-continue](mods/auto-continue/hooks/register.tsx) | `/auto-continue` 記錄目前 session；只有在該 session 確實因用量停止（API 回報 rate limit，或 usage-sentinel 因 5 小時視窗停止）時，才會在 5 小時用量重置後 1 分鐘輸入一次「繼續」，否則不動作；送出後紀錄即清除，不會重複。支援多個 session：pane 列出所有會被呼叫「繼續」的 session（id、工作目錄、預定時間），可逐一取消。`/auto-continue off` 取消本 session。 |
+| [auto-continue](mods/auto-continue/hooks/register.tsx) | `/auto-continue` 記錄目前 session；只有在該 session 確實因用量停止（API 回報 rate limit，或 usage-sentinel 因 5 小時視窗停止）時，才會在 5 小時用量重置後 1 分鐘輸入一次「繼續」，否則不動作；送出後紀錄即清除，不會重複。支援多個 session：pane 列出所有會被呼叫「繼續」的 session（id、工作目錄、預定時間），可逐一取消。`/auto-continue off` 取消本 session。Claude 也能用 `auto_continue` 工具（`on`／`off`／`status`）替自己登記或取消，例如 herdr-spectra 的無人模式。 |
 | [usage-sentinel](mods/usage-sentinel/README.md) | 用量守衛：接近 5 小時或 7 天用量上限時，依分段提醒 Claude 收尾、停下並詢問是否繼續。`/usage-sentinel:usage-sentinel` 管理設定與移除。需 Node.js。 |
 
 ## 本地安裝
