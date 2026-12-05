@@ -8,7 +8,7 @@ The order the paths are given in does not matter. Workers, reviewers and the lea
 command with the brief's scope list; differing output means the files changed in between.
 
 .EXAMPLE
-pwsh -NoProfile -File .claude/skills/herdr-spectra/scripts/scope-sha.ps1 script_sdk/env_file.py tests/test_script_contracts.py
+pwsh -NoProfile -File <skill>/scripts/scope-sha.ps1 script_sdk/env_file.py tests/test_script_contracts.py
 #>
 param([Parameter(Mandatory, ValueFromRemainingArguments)][string[]]$Files)
 $ErrorActionPreference = 'Stop'

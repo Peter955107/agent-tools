@@ -19,9 +19,9 @@ Report every finding, uncertain ones included. Do not filter or grade severity; 
 <re-review only: the open F findings as a JSON array [{id, verdict, location, detail, fix}]; answer every one in `prior`>
 
 ## Report
-Write `.herd/results/<nonce>.json`: JSON only, matching `.claude/skills/herdr-spectra/schemas/review-report.schema.json` (read it first; every field is required).
+Write `.herd/results/<nonce>.json`: JSON only, matching `<skill>/schemas/review-report.schema.json` (read it first; every field is required).
 - `scope_sha`: `scope-sha.ps1` over the scope files, run before you start reading.
 - `coverage`: one entry per Scenario / Example / contract item: `verified`, `partial` or `missing`, with `evidence` = `test file::name` and the asserting line, or the searches you ran.
 - `findings`: ids `R1`, `R2`, …; `location` as `file:start-end`; `violates` names the spec scenario, contract item, design decision or AGENTS.md rule, or `none`; `trigger` and `consequence` one short line each (concrete input or state → wrong result).
-Check it with `pwsh -NoProfile -File .claude/skills/herdr-spectra/scripts/check-report.ps1 -Path .herd/results/<nonce>.json -Kind review -Files <scope files, comma-separated> [-PriorIds <F ids>]` until it prints `"ok":true`.
+Check it with `pwsh -NoProfile -File <skill>/scripts/check-report.ps1 -Path .herd/results/<nonce>.json -Kind review -Files <scope files, comma-separated> [-PriorIds <F ids>]` until it prints `"ok":true`.
 Then reply with exactly one line: `HERD <nonce> report written`.

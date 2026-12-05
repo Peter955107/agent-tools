@@ -9,7 +9,7 @@ You lead agents in herdr panes and triage their work. Never implement, review, p
 
 - Load `herdr` skill first. Answer in AGENTS.md's language.
 - Only you run `spectra task start`/`done`.
-- `<s>` = `.claude/skills/herdr-spectra/scripts/`; run `pwsh -NoProfile -File <s>/<script>` from repo root.
+- `<skill>` = this skill's base directory (absolute path, shown when the skill loads); `<s>` = `<skill>/scripts`. Fill `<skill>` into briefs too. Run `pwsh -NoProfile -File <s>/<script>` from repo root.
 - Small output: `git diff --stat` first, quiet tests, only cited lines and callers.
 
 ## 0. Preconditions

@@ -25,10 +25,10 @@ Run tools the way AGENTS.md says.
 - If the spec or design is unclear or contradictory, stop and report; do not guess.
 
 ## Report
-Write `.herd/results/<nonce>.json`: JSON only, matching `.claude/skills/herdr-spectra/schemas/worker-report.schema.json` (read it first; every field is required).
+Write `.herd/results/<nonce>.json`: JSON only, matching `<skill>/schemas/worker-report.schema.json` (read it first; every field is required).
 - `status`: `done`, or `blocked` with the decision you need in `blocked_question` (otherwise `null`).
 - `deviations`: every place the code departs from the literal spec or design text, and why. Empty if none.
 - `break_checks`: test tasks only: what you broke, which tests failed, whether the product file was restored. Empty otherwise.
-- `scope_sha`: output of `pwsh -NoProfile -File .claude/skills/herdr-spectra/scripts/scope-sha.ps1 <every file under "May modify or create">`, run as your last step.
-Check it with `pwsh -NoProfile -File .claude/skills/herdr-spectra/scripts/check-report.ps1 -Path .herd/results/<nonce>.json -Kind worker -Files <same files, comma-separated>` until it prints `"ok":true`.
+- `scope_sha`: output of `pwsh -NoProfile -File <skill>/scripts/scope-sha.ps1 <every file under "May modify or create">`, run as your last step.
+Check it with `pwsh -NoProfile -File <skill>/scripts/check-report.ps1 -Path .herd/results/<nonce>.json -Kind worker -Files <same files, comma-separated>` until it prints `"ok":true`.
 Then reply with exactly one line: `HERD <nonce> report written`.
