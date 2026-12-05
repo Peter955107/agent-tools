@@ -12,7 +12,7 @@
 
 | Result | Action |
 |---|---|
-| `idle` / `done` | Report file → SKILL.md 4. Else `herdr agent read <name> --source recent-unwrapped --lines 120`, then nudge or tell the user |
+| `idle` / `done` | Report file → workflow's report check. Else `herdr agent read <name> --source recent-unwrapped --lines 120`, then nudge or tell the user |
 | `blocked` / `agent_blocked` | `herdr agent read <name> --source visible`, `herdr notification show "<name> needs input" --body "<summary>" --sound request`; user decides. `herdr agent send-keys` only as they say, then `herdr agent wait <name> --timeout …` |
 | `agent_prompt_stalled` / `timeout` | Read the screen and check the report file before resending |
 
