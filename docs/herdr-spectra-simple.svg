@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 848" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- ===== Arrows (drawn first, behind nodes) ===== -->
+      <g fill="none" stroke="#4f5d75" stroke-width="1.2">
+        <!-- main spine -->
+        <line x1="480" y1="96"  x2="480" y2="128" marker-end="url(#arrow)"/>
+        <line x1="480" y1="184" x2="480" y2="216" marker-end="url(#arrow)"/>
+        <line x1="480" y1="272" x2="480" y2="304" marker-end="url(#arrow)"/>
+        <line x1="480" y1="400" x2="480" y2="432" marker-end="url(#arrow)"/>
+        <line x1="480" y1="488" x2="480" y2="520" marker-end="url(#arrow)"/>
+        <line x1="480" y1="576" x2="480" y2="608" marker-end="url(#arrow)"/>
+        <line x1="480" y1="664" x2="480" y2="696" marker-end="url(#arrow)"/>
+        <!-- check failed → feedback -->
+        <line x1="580" y1="352" x2="680" y2="352" marker-end="url(#arrow)"/>
+        <!-- feedback → back to worker -->
+        <path d="M780,324 V164 A8,8 0 0 0 772,156 H600" marker-end="url(#arrow)"/>
+        <!-- land → next task -->
+        <path d="M360,460 H288 A8,8 0 0 1 280,452 V176 A8,8 0 0 1 288,168 H360" marker-end="url(#arrow)"/>
+        <!-- user picks → fix worker -->
+        <path d="M360,636 H208 A8,8 0 0 1 200,628 V152 A8,8 0 0 1 208,144 H360" marker-end="url(#arrow)"/>
+      </g>
+
+      <!-- ===== Arrow labels (masked, 6–10px gap) ===== -->
+      <g font-family="'Geist Mono', monospace" font-size="8" letter-spacing="0.1em" fill="#4f5d75">
+        <rect x="612" y="328" width="36" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="630" y="337" text-anchor="middle">NO</text>
+        <rect x="488" y="410" width="32" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="492" y="419">YES</text>
+        <rect x="788" y="234" width="72" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="792" y="243">NEW NONCE</text>
+        <rect x="288" y="296" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="292" y="305">NEXT TASK</text>
+        <rect x="488" y="498" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="492" y="507">ALL LANDED</text>
+        <rect x="208" y="396" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="212" y="405">FIX-&lt;N&gt;</text>
+        <rect x="488" y="674" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="492" y="683">THE REST</text>
+      </g>
+
+      <!-- ===== Nodes ===== -->
+      <g font-family="'Geist', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" text-anchor="middle">
+        <!-- Start oval -->
+        <rect x="360" y="40" width="240" height="56" rx="28" fill="#f5f5f5"/>
+        <rect x="360" y="40" width="240" height="56" rx="28" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="480" y="64" fill="#2d3142" font-size="12" font-weight="600">/herdr-spectra simple</text>
+        <text x="480" y="80" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans TC', monospace">前置檢查 · 只選 worker · 計畫</text>
+
+        <!-- Step: worker -->
+        <rect x="360" y="128" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="152" fill="#2d3142" font-size="12" font-weight="600">worker 實作</text>
+        <text x="480" y="168" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">spawn · task start · dispatch</text>
+
+        <!-- Step: checks -->
+        <rect x="360" y="216" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="240" fill="#2d3142" font-size="12" font-weight="600">機械檢查</text>
+        <text x="480" y="256" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans TC', monospace">報告 · guard · 驗證指令 · 型別檢查</text>
+
+        <!-- Focal decision: all passed? -->
+        <polygon points="480,304 580,352 480,400 380,352" fill="#f5f5f5"/>
+        <polygon points="480,304 580,352 480,400 380,352" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+        <text x="480" y="356" fill="#2d3142" font-size="12" font-weight="600">全部通過？</text>
+
+        <!-- Step: rework -->
+        <rect x="680" y="324" width="200" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="780" y="348" fill="#2d3142" font-size="12" font-weight="600">失敗輸出回饋給 worker</text>
+        <text x="780" y="364" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans TC', monospace">最多 2 輪，之後問使用者</text>
+
+        <!-- Step: land -->
+        <rect x="360" y="432" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="456" fill="#2d3142" font-size="12" font-weight="600">快照，land 一個 commit</text>
+        <text x="480" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">snapshot · task done · land-task</text>
+
+        <!-- Step: review / verify -->
+        <rect x="360" y="520" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="544" fill="#2d3142" font-size="12" font-weight="600">spectra-review → spectra-verify</text>
+        <text x="480" y="560" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans TC', monospace">主控為每個發現分級</text>
+
+        <!-- Focal: user picks -->
+        <rect x="360" y="608" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="360" y="608" width="240" height="56" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+        <text x="480" y="632" fill="#2d3142" font-size="12" font-weight="600">使用者挑要修的發現</text>
+        <text x="480" y="648" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans TC', monospace">修正同樣走機械檢查與 land</text>
+
+        <!-- End oval -->
+        <rect x="360" y="696" width="240" height="56" rx="28" fill="#f5f5f5"/>
+        <rect x="360" y="696" width="240" height="56" rx="28" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="480" y="720" fill="#2d3142" font-size="12" font-weight="600">最終報告</text>
+        <text x="480" y="736" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans TC', monospace">review / verify 結果 · 未修的發現</text>
+      </g>
+
+      <!-- ===== Legend ===== -->
+      <line x1="40" y1="784" x2="920" y2="784" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="800" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+      <g font-family="'Geist', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="8" fill="#4f5d75">
+        <rect x="40" y="816" width="24" height="12" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="72" y="826">開始 / 結束</text>
+        <rect x="176" y="816" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="208" y="826">步驟</text>
+        <rect x="272" y="816" width="24" height="12" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+        <text x="304" y="826">關鍵判斷（取代 reviewer）</text>
+        <line x1="440" y1="822" x2="468" y2="822" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="476" y="826">流向</text>
+      </g>
+    </svg>

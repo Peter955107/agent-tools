@@ -27,6 +27,7 @@ Pick from the table: the skill argument names it, or the only listed one is used
 | Workflow | Does |
 |---|---|
 | `implement` | Per task: worker implements, reviewer reviews, you triage, land one commit. Replaces `/spectra-apply` step 5. |
+| `simple` | Per task: worker implements, you run mechanical checks, land one commit; no reviewer. End with `/spectra-review`, `/spectra-verify`; user picks findings to fix. |
 | `unattended` | `implement` without the user: after the agent picks you decide everything, wait out 5-hour usage resets, end with `/spectra-review`, `/spectra-verify` and a Q&A table of every decision. |
 
 ## 2. Agents and models

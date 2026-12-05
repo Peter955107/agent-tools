@@ -14,6 +14,7 @@
 SKILL.md 只放前置檢查、工作流選擇與共用規則；選定工作流後才讀 `workflows/<name>.md`。
 
 - `implement`：下圖的流程，遇到需要判斷的地方會停下問使用者。
+- `simple`（簡易模式）：只派 worker，不派 reviewer；每個任務過了機械檢查（guard、驗證指令、型別檢查）就 land 一個 commit。全部做完再跑 `/spectra-review`、`/spectra-verify`，由使用者挑要修的發現，交給 worker 修正。
 - `unattended`（長期無人模式）：選完 worker 與 reviewer 後全權交給主控，原本要問使用者的地方改由主控決定（無法安全處理的任務先擱置、繼續其他任務）；主控自己透過 auto-continue 的 `auto_continue` 工具登記，用量到 5 小時上限時在重置後自動繼續，每次恢復後再登記一次，做完就取消，避免完成後還被喊繼續；7 天上限則收尾結束。最後跑 `/spectra-review`、`/spectra-verify`，並附上一張 Q&A 表，逐條說明遇到的問題與決定。
 
 `implement` 流程：
@@ -21,6 +22,12 @@ SKILL.md 只放前置檢查、工作流選擇與共用規則；選定工作流�
 ![herdr-spectra implement 工作流](docs/herdr-spectra-flow.svg)
 
 原始檔：[docs/herdr-spectra-flow.html](docs/herdr-spectra-flow.html)（以 diagram-design skill 繪製）。
+
+`simple` 流程：
+
+![herdr-spectra simple 工作流](docs/herdr-spectra-simple.svg)
+
+原始檔：[docs/herdr-spectra-simple.html](docs/herdr-spectra-simple.html)。
 
 `unattended` 流程：
 
